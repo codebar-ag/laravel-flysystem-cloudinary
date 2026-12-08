@@ -20,6 +20,7 @@ additional parameters to your url 😉
 
 | Package | PHP | Laravel | Flysystem |
 | --- | --- | --- | --- |
+| v14.0 | 8.5.* | 13.x | 3.x |
 | v13.0 | 8.3.* \| 8.4.* \| 8.5.* | 13.x | 3.x |
 | v12.0 | 8.2.* \| 8.3.* \| 8.4.* | 12.x | 3.x |
 | v11.0 | 8.2.* \| 8.3.* | 11.x | 3.x |

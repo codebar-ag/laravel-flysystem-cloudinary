@@ -2,6 +2,10 @@
 
 All notable changes to `laravel-flysystem-cloudinary` will be documented in this file.
 
+## Unreleased
+
+- Breaking: PHP 8.2–8.4 are no longer supported; PHP 8.5 is required.
+
 ## 13.0.0 - 2026-04-03
 
 - Laravel 13 support
