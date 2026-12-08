@@ -14,7 +14,7 @@ jobs:
       max-parallel: 1
       matrix:
         os: [ ubuntu-latest ]
-        php: [ 8.5 ]
+        php: [ 8.5, 8.6 ]
         laravel: [ 13.* ]
         stability: [ prefer-lowest, prefer-stable ]
 
