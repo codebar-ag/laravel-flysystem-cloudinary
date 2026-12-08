@@ -1,0 +1,44 @@
+name: Live API Tests
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# The live tests share one Cloudinary account and its Admin API rate limit:
+# never run two of them at the same time.
+concurrency:
+  group: cloudinary-live-api
+  cancel-in-progress: false
+
+jobs:
+  live-test:
+    if: github.repository == 'codebar-ag/laravel-flysystem-cloudinary'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    name: Live API Tests - PHP 8.5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: '8.5'
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --prefer-stable --prefer-dist --no-interaction
+
+      - name: Copy PHPUnit configuration
+        run: cp phpunit.xml.dist phpunit.xml
+
+      - name: Execute live tests (skip without secrets)
+        run: vendor/bin/pest --ci --group=live --no-coverage
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}

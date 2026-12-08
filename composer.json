@@ -48,8 +48,8 @@
     },
     "scripts": {
         "analyse": "vendor/bin/phpstan analyse",
-        "test": "vendor/bin/pest --no-coverage --exclude-group=integration",
-        "test-coverage": "vendor/bin/pest --coverage --exclude-group=integration",
+        "test": "vendor/bin/pest --no-coverage --exclude-group=live",
+        "test-coverage": "vendor/bin/pest --coverage --exclude-group=live",
         "format": "vendor/bin/pint"
     },
     "config": {
