@@ -4,7 +4,9 @@ name: release
 # repository secrets (MY_GITHUB_TOKEN) from pull_request runs of fork PRs (merging an outside
 # contribution failed to tag with 401), and pull_request_target ends in startup_failure in this
 # org. A push always has the secrets, and the merge commit message carries the PR title, so
-# `#major` / `#none` in the title still steer the bump (merge with --merge or keep the title in squash).
+# the bump keywords in the title still steer the bump (merge with --merge or keep the title in squash).
+# BRANCH_HISTORY: last reads ONLY the merge commit. The default (compare) scans every commit message
+# since the last tag, so a commit body that merely mentions the major keyword cut an unwanted major.
 on:
   push:
     branches:
@@ -25,3 +27,4 @@ jobs:
           WITH_V: true
           RELEASE_BRANCHES: main
           DEFAULT_BUMP: minor
+          BRANCH_HISTORY: last
