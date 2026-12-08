@@ -1,22 +1,18 @@
 name: release
 
+# Runs on the push of the merge commit to main, not on the pull_request event: GitHub withholds
+# repository secrets (MY_GITHUB_TOKEN) from pull_request runs of fork PRs (merging an outside
+# contribution failed to tag with 401), and pull_request_target ends in startup_failure in this
+# org. A push always has the secrets, and the merge commit message carries the PR title, so
+# `#major` / `#none` in the title still steer the bump (merge with --merge or keep the title in squash).
 on:
-  # pull_request_target, not pull_request: GitHub withholds repository secrets
-  # (MY_GITHUB_TOKEN) from pull_request runs of fork PRs, so merging an outside
-  # contribution failed to tag with 401. Safe here: the job checks out the base
-  # branch and only pushes a tag; it never runs code from the pull request.
-  pull_request_target:
-    types:
-      - closed
+  push:
     branches:
       - main
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
-    # `closed` fires for merged AND abandoned pull requests. Without this guard,
-    # closing a PR without merging still bumps the version and pushes a tag.
-    if: github.event.pull_request.merged == true
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
