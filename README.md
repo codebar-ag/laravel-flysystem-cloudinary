@@ -20,6 +20,7 @@ additional parameters to your url 😉
 
 | Package | PHP | Laravel | Flysystem |
 | --- | --- | --- | --- |
+| v14.x | ^8.5 (8.5, 8.6 and later) | 13.x | 3.x |
 | v13.0 | 8.3.* \| 8.4.* \| 8.5.* \| 8.6.* | 13.x | 3.x |
 | v12.0 | 8.2.* \| 8.3.* \| 8.4.* | 12.x | 3.x |
 | v11.0 | 8.2.* \| 8.3.* | 11.x | 3.x |
@@ -84,7 +85,7 @@ This adapter lists assets with the Admin API using **public ID `prefix`** and ma
 
 ### Continuous integration and integration tests
 
-The test suite includes optional **integration** tests that call the live Cloudinary API. They run only when `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` are set to real values (for example via GitHub Actions secrets). The default `composer test` command excludes the `integration` group; run `vendor/bin/pest` without `--exclude-group` to include them locally.
+The test suite includes optional integration tests (Pest group `live`) that call the live Cloudinary API. They run only when `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` are set to real values and skip otherwise. The default `composer test` command excludes the `live` group; run `vendor/bin/pest --group=live` to run them locally. In CI they run in a single job ([.github/workflows/run-live-tests.yml](.github/workflows/run-live-tests.yml)) on pushes to `main` and on manual dispatch, never in the pull request test matrix.
 
 ## 🏗 File extension problem
 
@@ -282,7 +283,7 @@ return [
 
 ## 🚧 Testing and static analysis
 
-Default test run (Pest, **excludes** the `integration` group that calls the live Cloudinary API):
+Default test run (Pest, **excludes** the `live` group that calls the live Cloudinary API):
 
 ```shell
 composer test
@@ -294,7 +295,7 @@ PHPStan with Larastan:
 composer analyse
 ```
 
-Pest with code coverage (also excludes `integration`):
+Pest with code coverage (also excludes `live`):
 
 ```shell
 composer test-coverage
@@ -306,13 +307,13 @@ Apply the project code style (Laravel Pint):
 composer format
 ```
 
-To run **all** tests including integration tests, use real `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in the environment, then:
+To run the live integration tests, use real `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in the environment, then:
 
 ```shell
-vendor/bin/pest
+vendor/bin/pest --group=live
 ```
 
-The same credentials can be supplied as GitHub Actions secrets for CI (see [.github/workflows/run-tests.yml](.github/workflows/run-tests.yml)).
+The same credentials are supplied as GitHub Actions secrets for CI (see [.github/workflows/run-live-tests.yml](.github/workflows/run-live-tests.yml)).
 
 ## 📝 Changelog
 

@@ -2,6 +2,14 @@
 
 All notable changes to `laravel-flysystem-cloudinary` will be documented in this file.
 
+## v14.0.0 - 2026-12-08
+
+- **Breaking:** PHP 8.5 and Laravel 13 are required; older versions are no longer supported.
+- PHP 8.6 and later are supported (`require.php` `^8.5`).
+- Allow `guzzlehttp/guzzle` ^8 (^7.8 still allowed)
+- Development tooling: Pest `^4.0|^5.3` (Pest 5 is used on PHP 8.6)
+- Tests: live Cloudinary tests are in the Pest group `live` (was `integration`) and run in a dedicated CI workflow (`run-live-tests.yml`)
+
 ## 13.0.0 - 2026-04-03
 
 - Laravel 13 support

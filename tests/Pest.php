@@ -26,4 +26,4 @@ uses()->beforeEach(function () {
     $this->adapter = new FlysystemCloudinaryAdapter($this->cloudinary);
 })->in(__DIR__.'/Feature/Adapter');
 
-uses()->group('integration')->in(__DIR__.'/Integration');
+uses()->group('live')->in(__DIR__.'/Integration');

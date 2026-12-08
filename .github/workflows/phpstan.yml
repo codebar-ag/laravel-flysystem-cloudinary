@@ -1,20 +1,11 @@
 name: PHPStan
 
+# no `paths:` filter: phpstan is a required check (setup/ruleset.json); a filtered workflow never
+# reports on docs-only PRs and blocks them.
 on:
   push:
-    paths:
-      - '**/*.php'
-      - 'phpstan.neon.dist'
-      - 'phpstan-baseline.neon'
-      - 'composer.json'
-      - 'composer.lock'
+    branches: [ main ]
   pull_request:
-    paths:
-      - '**/*.php'
-      - 'phpstan.neon.dist'
-      - 'phpstan-baseline.neon'
-      - 'composer.json'
-      - 'composer.lock'
   workflow_dispatch:
 
 concurrency:
