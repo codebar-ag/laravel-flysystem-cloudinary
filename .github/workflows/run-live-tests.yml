@@ -15,9 +15,15 @@ jobs:
   live-test:
     if: github.repository == 'codebar-ag/laravel-flysystem-cloudinary'
     runs-on: ubuntu-latest
+    strategy:
+      # one PHP version after the other: the live suite writes to a real instance
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        php: [ 8.5, 8.6 ]
     timeout-minutes: 15
 
-    name: Live API Tests - PHP 8.5
+    name: Live API Tests - PHP ${{ matrix.php }}
 
     steps:
       - name: Checkout code
@@ -26,7 +32,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@2.40.0
         with:
-          php-version: '8.5'
+          php-version: ${{ matrix.php }}
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
           coverage: none
 

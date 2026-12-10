@@ -13,17 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  phpstan:
-    name: phpstan
+  # PHPStan runs on every supported PHP minor (versions.conf PHP_MATRIX), like the run-tests matrix.
+  analyse:
+    name: phpstan - P${{ matrix.php }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ 8.5, 8.6 ]
     steps:
       - uses: actions/checkout@v7.0.1
 
       - name: Setup PHP
         uses: shivammathur/setup-php@2.40.0
         with:
-          php-version: '8.5'
+          php-version: ${{ matrix.php }}
           coverage: none
 
       - name: Install composer dependencies
@@ -31,3 +36,17 @@ jobs:
 
       - name: Run PHPStan
         run: ./vendor/bin/phpstan --error-format=github
+
+  # The `main` ruleset requires the check `phpstan` (WF-6: never rename this job id). It passes only
+  # when every matrix cell passed.
+  phpstan:
+    name: phpstan
+    needs: analyse
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All PHP versions passed
+        env:
+          RESULT: ${{ needs.analyse.result }}
+        run: test "$RESULT" = "success"
